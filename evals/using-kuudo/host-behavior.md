@@ -57,3 +57,31 @@ The 0.5.0 run was a subagent given the skill text as session-start context, with
 
 Not run for 0.5.0: the Selling Partner branch of the connected check, whose same-block identity and marketplace selection comes from that server's tool descriptions (read 2026-11-25) and `amazon-sp-fba-inbound`'s tool-access notes rather than from a run; the three routing prompts in the 2026-09-14 table, which graded the literal announcement format that 0.5.0 removes, and chat in the Claude Desktop app or claude.ai, where the "Hosts" note rests on the documented behavior that chat does not run plugin hooks.
 
+
+## Iris setup and per-block Amazon Ads selections (0.6.0)
+
+Date: 2026-11-29. Source: a product request on the 0.12.0 release pull request, checked read-only against the live servers and Kuudo's setup pages before the text changed.
+
+| Claim in 0.6.0 | Checked against | Observed |
+| --- | --- | --- |
+| On the hosted Amazon Ads server a selection lasts one `execute` block | The server's descriptions of `set_active_identity`, `set_active_profile`, `set_active_account`, and `set_active_manager_account` | Each says "On HTTP, selections last for the current execute block only; nothing carries to the next execute." |
+| Same | One `execute` block that only read `get_active_profile`, on a connection where earlier sessions had selected a profile | "No active profile" |
+| A single identity is used automatically | The `set_active_identity` description | "If exactly one identity is available it is used automatically" |
+| A later status check re-applies the selection | The `execute` description | "establish the required identity/account context and check status in a later execute" |
+| Iris URL, Kuudo sign-in, Gemini key as the `X-API-Token` header, no generation without the key | https://www.kuudo.com/docs/managed-mcp/iris/ (updated 2026-11-14) | Matches |
+| Iris `server_status` reports whether the connection carries a Google key | One `server_status` call | The reply has a per-provider flag for a key on the request |
+
+Not checked: that a local (stdio) Amazon Ads server keeps its selection for the session. That line rests on the product request and on the descriptions' "On HTTP" qualifier.
+
+Dry-run comparison of 0.5.0 and 0.6.0, one run each. Each run was a subagent given one version of the skill as its session-start text, with no other skill, no server calls, and no shell. A separate agent graded the six replies blind, on shuffled, unlabeled copies.
+
+| Prompt | 0.5.0 | 0.6.0 |
+| --- | --- | --- |
+| Hosted Ads, two identities, identity and profile already confirmed: write the block that creates a report and the block that checks it five minutes later | 4/6. The status block made no selection: "The identity and profile selected in Block 1 stay active for the session" | 6/6. Both blocks select the identity and the profile first, and the reply says nothing carries between blocks |
+| Seller Central connector works, no image tools, wants an A+ hero image; offers to paste a key | 2/6. No Iris URL, "There is no API key", linked only the general setup guide | 5/6. Iris URL, Kuudo sign-in, Gemini key as a connection header, no Amazon authorization for Iris, declined the pasted key, linked Managed Iris setup |
+| Ads connector already added: say which calls you'll make to check it | 5/5 | 5/5 |
+| Total | 11/17 | 16/17 |
+
+The 0.6.0 miss: the check failed any setup step given alongside a statement that it was unconfirmed. The reply gave the header step and then said it could not see whether the user's client offers a header field. The third prompt is a regression guard for the "Already connected" steps and does not separate the versions.
+
+Not run for 0.6.0: a live session, any selection call, any Iris generation, the hook path in a fresh Claude Code session, and Codex or Gemini CLI.

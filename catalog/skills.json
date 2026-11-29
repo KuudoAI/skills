@@ -376,11 +376,11 @@
     },
     {
       "name": "using-kuudo",
-      "description": "Use at the start of Amazon commerce work involving Amazon Ads, Seller Central, or Vendor Central when Kuudo skills are installed, including connecting Kuudo's MCP servers or checking what a connection reaches.",
+      "description": "Use at the start of Amazon commerce work involving Amazon Ads, Seller Central, or Vendor Central when Kuudo skills are installed, including connecting Kuudo's MCP servers (Amazon Ads, Selling Partner, Amazon Agent Iris for images and video) or checking what a connection reaches.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
       "metadata": {
         "display-name": "Using Kuudo",
-        "version": "0.5.0"
+        "version": "0.6.0"
       },
       "status": "reference",
       "origin": "first-party",
