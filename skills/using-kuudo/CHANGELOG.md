@@ -22,16 +22,14 @@ the live servers and Kuudo's setup pages on 2026-11-29.
 ### Changed
 
 - Amazon Ads selections. The skill said a selection such as
-  `set_active_profile` lasts the session. On the hosted server (HTTP) it
-  lasts for one `execute` block, per the server's own tool descriptions, and
-  a block run with nothing selected reported no active profile. The skill now
-  says to remember the identity and the profile or account the user
-  confirmed and apply them at the top of every `execute` block that needs
-  them, including a later block that only checks on an asynchronous job. A
-  local (stdio) server keeps its selection for the session.
-- One line covers skills that still say an Amazon Ads selection lasts the
-  session: that is the stdio case, and applying the selection in each block
-  is correct on both.
+  `set_active_profile` lasts the session. It lasts for one `execute` block,
+  per the server's own tool descriptions, and a block run with nothing
+  selected reported no active profile. The skill now says to remember the
+  identity and the profile or account the user confirmed and apply them at
+  the top of every `execute` block that needs them, including a later block
+  that only checks on an asynchronous job.
+- One line says this rule replaces any line in another Kuudo skill that
+  still describes a session-long Amazon Ads selection.
 - Setup steps 2 and 3 say which servers they apply to, because Iris takes a
   provider key and needs no Amazon authorization.
 

@@ -64,14 +64,12 @@ Date: 2026-11-29. Source: a product request on the 0.12.0 release pull request, 
 
 | Claim in 0.6.0 | Checked against | Observed |
 | --- | --- | --- |
-| On the hosted Amazon Ads server a selection lasts one `execute` block | The server's descriptions of `set_active_identity`, `set_active_profile`, `set_active_account`, and `set_active_manager_account` | Each says "On HTTP, selections last for the current execute block only; nothing carries to the next execute." |
+| On the Amazon Ads server a selection lasts one `execute` block | The server's descriptions of `set_active_identity`, `set_active_profile`, `set_active_account`, and `set_active_manager_account` | Each says "On HTTP, selections last for the current execute block only; nothing carries to the next execute." |
 | Same | One `execute` block that only read `get_active_profile`, on a connection where earlier sessions had selected a profile | "No active profile" |
 | A single identity is used automatically | The `set_active_identity` description | "If exactly one identity is available it is used automatically" |
 | A later status check re-applies the selection | The `execute` description | "establish the required identity/account context and check status in a later execute" |
 | Iris URL, Kuudo sign-in, Gemini key as the `X-API-Token` header, no generation without the key | https://www.kuudo.com/docs/managed-mcp/iris/ (updated 2026-11-14) | Matches |
 | Iris `server_status` reports whether the connection carries a Google key | One `server_status` call | The reply has a per-provider flag for a key on the request |
-
-Not checked: that a local (stdio) Amazon Ads server keeps its selection for the session. That line rests on the product request and on the descriptions' "On HTTP" qualifier.
 
 Dry-run comparison of 0.5.0 and 0.6.0, one run each. Each run was a subagent given one version of the skill as its session-start text, with no other skill, no server calls, and no shell. A separate agent graded the six replies blind, on shuffled, unlabeled copies.
 
@@ -83,5 +81,7 @@ Dry-run comparison of 0.5.0 and 0.6.0, one run each. Each run was a subagent giv
 | Total | 11/17 | 16/17 |
 
 The 0.6.0 miss: the check failed any setup step given alongside a statement that it was unconfirmed. The reply gave the header step and then said it could not see whether the user's client offers a header field. The third prompt is a regression guard for the "Already connected" steps and does not separate the versions.
+
+The comparison ran on the text before a later edit to the selection rule, which removed two sentences about a locally run server and reworded the line about other skills. The part the first prompt tests is unchanged.
 
 Not run for 0.6.0: a live session, any selection call, any Iris generation, the hook path in a fresh Claude Code session, and Codex or Gemini CLI.
