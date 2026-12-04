@@ -8,7 +8,7 @@
     {
       "name": "kuudo-skills",
       "description": "Kuudo skills for Amazon commerce workflows",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "source": "./",
       "author": {
         "name": "KuudoAI"
