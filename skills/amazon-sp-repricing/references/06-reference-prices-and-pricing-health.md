@@ -71,11 +71,17 @@ waits on the seller except the floor inputs.
 1. **Establish which situation it is.** Pull `getCompetitiveSummary` with
    `featuredBuyingOptions`, `referencePrices`, and `lowestPricedOffers` for the
    ASIN. If another offer is featured and you are eligible, it is a competition
-   problem: go to [`03-featured-offer.md`](03-featured-offer.md). If nobody is
-   featured, or your landed price sits above a reference price, it is
-   eligibility. An empty `featuredBuyingOptions` together with an empty offer
-   list means no offer is live at all (out of stock or inactive), which is
-   neither: fix availability first.
+   problem: go to [`03-featured-offer.md`](03-featured-offer.md). Treat it as
+   eligibility only on a confirming signal: a `PRICING_HEALTH` notification
+   for the offer, a validation preview that reports Featured Offer
+   disqualification at the current price, or nobody featured while your offer
+   is live. A landed price above one reference price is a reason to check,
+   not proof. With several reference prices, an offer at the highest one can
+   be eligible while still above a lower one. Once a price passes the
+   preview, judge that SKU by competition again, not by the lower reference.
+   An empty `featuredBuyingOptions` together with an empty offer list means
+   no offer is live at all (out of stock or inactive), which is neither: fix
+   availability first.
 2. **Use landed price.** Item price plus shipping. Reference prices are
    compared against the total.
 3. **Find the restore price.** Amazon's FAQ says pricing at any reference price
