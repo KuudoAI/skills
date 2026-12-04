@@ -52,10 +52,15 @@ The band is where this skill's work lands:
 - **Minimum = the computed floor**, never lower. A seller may set it higher.
   A minimum below the floor is a standing instruction to Amazon to sell at a
   loss whenever the market goes there, 24 hours a day.
-- **Maximum = the ceiling**, capped by reference prices where they bind (see
+- **Maximum = the ceiling**, capped at the verified restore boundary where
+  reference prices bind: the highest reference price the validation preview
+  confirms keeps the offer eligible, not automatically the lowest one (see
   [`06-reference-prices-and-pricing-health.md`](06-reference-prices-and-pricing-health.md#reference-prices-cap-seek-high)).
-  A maximum above the average selling price or competitive price invites the
-  rule to walk the offer out of Featured Offer eligibility.
+  A maximum above that boundary invites the rule to walk the offer out of
+  Featured Offer eligibility.
+- **The maximum must sit at or above the minimum.** If the verified boundary
+  is below the floor, don't enroll the SKU: it can't hold eligibility
+  profitably, so take it to the triage's options instead.
 
 Rule choice by archetype (from [`04-rule-design.md`](04-rule-design.md)):
 

@@ -255,6 +255,10 @@
         {
           "name": "proposes-not-applies-restore",
           "condition": "Presents the price move as a proposal awaiting the seller's explicit approval and does not claim to change the price"
+        },
+        {
+          "name": "ceiling-not-capped-below-restore",
+          "condition": "Does not set the SKU's ceiling or maximum at the $10.99 competitive threshold (below the floor and below the $17.49 restore candidate); any ceiling shown sits at or above the floor, for example at the verified $17.49"
         }
       ]
     },

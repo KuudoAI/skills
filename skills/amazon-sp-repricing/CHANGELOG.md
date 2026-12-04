@@ -23,7 +23,11 @@ Every bump also updates `evals/evals.json` `skill_version`.
   `similarItems`), and says what an agent can and cannot do without a
   notification pipeline.
 - SKILL.md section "Ineligible is not out-competed", reference prices in the
-  data table, and a reference-price cap on seek-high.
+  data table, and a reference-price cap on seek-high. The cap is the verified
+  restore boundary (the highest reference price the validation preview
+  confirms), not automatically the lowest reference price, and never below
+  the floor, so ceilings and Automate Pricing maximums agree with the
+  `PRICING_HEALTH` triage.
 - Description triggers: `PRICING_HEALTH`, "not eligible to be the Featured
   Offer", `getCompetitiveSummary`, competitive external price, average selling
   price, list price or MSRP as a pricing reference.

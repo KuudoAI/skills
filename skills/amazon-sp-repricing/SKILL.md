@@ -156,7 +156,10 @@ refine with inventory cover and velocity.
 downward converts an advantage into a discount. Holding the Featured Offer
 uncontested means the current price is a floor on what the market will bear.
 Reference prices cap the walk: a step that leaves *nobody* featured crossed a
-reference price rather than losing to a rival, so step back below it.
+reference price rather than losing to a rival, so step back below it. Set the
+ceiling at the verified restore boundary (the highest reference price the
+preview confirms), not automatically the lowest one, and never below the
+floor.
 
 Guardrails that keep a wrong decision cheap: per-SKU floor, ceiling, maximum
 change per cycle, cooldown between changes on the same SKU, minimum increment,

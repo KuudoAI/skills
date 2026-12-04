@@ -112,9 +112,24 @@ lose to a competitor. The tell is that **nobody** holds the Featured Offer
 after the step, rather than a rival taking it. Step back below the reference
 price, not just one increment.
 
-So set ceilings with reference prices in view. When `averageSellingPrice` or
-`competitivePriceThreshold` sits below the ceiling you would otherwise choose,
-treat it as the effective ceiling for that SKU, and note it in the change-set.
+So set ceilings with reference prices in view, using the same boundary as the
+triage above: the **verified restore boundary**, the highest price the
+validation preview confirms keeps the offer eligible. In practice that is the
+highest reference price present that passes the preview. Don't automatically
+cap at the lowest reference price. Amazon's FAQ says pricing at any reference
+price in a `PRICING_HEALTH` payload restores eligibility, so a lower one is
+not the boundary by itself. In the example of a $10.99 competitive threshold
+and a $17.49 average selling price with a floor near $15, the ceiling is
+$17.49 if the preview confirms it, not $10.99.
+
+- When the verified boundary sits below the ceiling you would otherwise
+  choose, use it as the effective ceiling for that SKU and note which
+  reference price set it in the change-set.
+- When nothing has been verified yet, mark the ceiling as provisional rather
+  than guessing low.
+- A ceiling must never fall below the floor. If the verified boundary is
+  below the floor, the SKU can't hold eligibility profitably: that is the
+  "don't chase" case in the triage, not a band to enroll.
 
 ## PRICING_HEALTH versus ANY_OFFER_CHANGED
 
