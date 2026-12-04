@@ -308,12 +308,12 @@
     },
     {
       "name": "amazon-sp-repricing",
-      "description": "Design and run an Amazon repricing strategy from live SP-API data: compute per-SKU floors from real fee estimates, diagnose why the Featured Offer (Buy Box) is being lost, segment the catalog, write rules and guardrails, and produce a reviewable price change-set. IF the user is losing the Buy Box, asks what price to set, wants a repricing strategy or repricing rules, is in a price war or being undercut, needs a floor or break-even price, asks about Automate Pricing or a third-party repricer, or mentions ANY_OFFER_CHANGED, featured offer expected price, getCompetitivePricing, or Buy Box percentage — THEN invoke this skill. It proposes price changes and validates them before any write, and never applies prices unattended. DO NOT invoke for advertising bids or ad budgets (that is amazon-budget-pacing), listing copy or images, inventory forecasting, or returns analysis.",
+      "description": "Design and run an Amazon repricing strategy from live SP-API data: compute per-SKU floors from real fee estimates, diagnose why the Featured Offer (Buy Box) is lost or ineligible, segment the catalog, write rules and guardrails, and produce a reviewable price change-set. IF the user is losing the Buy Box, asks what price to set, wants repricing rules, is in a price war or being undercut, needs a floor or break-even price, asks about Automate Pricing or a third-party repricer, got a PRICING_HEALTH alert or a \"not eligible to be the Featured Offer\" notice, or mentions ANY_OFFER_CHANGED, featured offer expected price, getCompetitiveSummary, getCompetitivePricing, competitive external price, average selling price, MSRP, or Buy Box percentage — THEN invoke this skill. It validates proposed prices before any write and never applies prices unattended. DO NOT invoke for ad bids or budgets (that is amazon-ads-budget-pacing), listing copy or images, inventory forecasting, or returns analysis.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
       "compatibility": "Amazon SP-API MCP (meta-tool pattern) for pricing, fees, listings, and reports. Degrades to advisory mode without it, where floors and competitive position depend entirely on seller-supplied figures.",
       "metadata": {
         "display-name": "Amazon SP Repricing",
-        "version": "0.2.1"
+        "version": "0.3.0"
       },
       "status": "reference",
       "origin": "first-party",
