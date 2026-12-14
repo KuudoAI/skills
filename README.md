@@ -16,7 +16,7 @@ One example from the audit evaluations: five campaigns account for 82% of spend 
 
 **What was validated?** Repository validation passed on December 11, 2026 for suite v0.13.0, which includes campaign auditor v0.5.0 as a Reference Skill. The evaluation file specifies expected agent behavior. The linked run checks the repository and packages. [Validation run](https://github.com/KuudoAI/skills/actions/runs/48869252526) · [Skill quality](#skill-quality)
 
-[Choose a Skill by job](#what-you-can-do) · [Install in your client](#get-started) · [Set up Claude step by step](https://www.kuudo.com/guides/claude-skills-for-amazon/) · [Create or request a Skill](#creating-skills)
+[Choose a Skill by job](#what-you-can-do) · [Install in your client](#get-started) · [Grok Bot templates for Amazon](#grok-bot-templates-for-amazon) · [Set up Claude step by step](https://www.kuudo.com/guides/claude-skills-for-amazon/) · [Create or request a Skill](#creating-skills)
 
 ## What you can do
 
@@ -34,6 +34,12 @@ One example from the audit evaluations: five campaigns account for 82% of spend 
 | Keep buyers informed | [Buyer messaging for delays, confirmations, invoices, and warranties](skills/amazon-sp-messaging-api/) |
 
 Browse the full collection in [`skills/`](skills/). Every skill's instructions are available to read before you install it.
+
+## Grok Bot templates for Amazon
+
+Browse [23 draft templates](bot-templates/README.md) for Amazon Ads, Seller Central, FBA and profitability analysis. Try the [Amazon Margin Calculator](bot-templates/amazon-profitability-calculator/README.md) with your own figures or use the [Amazon Ads Account Finder](bot-templates/amazon-ads-accounts/README.md) to check which profiles you can access.
+
+Each template includes [manual setup instructions](bot-templates/README.md#setup), starter prompts and test cases. The drafts are separate from the plugin and skill releases and have yet to be tested in Grok.
 
 ## Get started
 
