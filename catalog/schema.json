@@ -3,11 +3,20 @@
   "title": "KuudoAI skills repository catalog entry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "classification", "origin", "maintainers", "license", "registries"],
+  "required": ["name", "providers", "classification", "origin", "maintainers", "license", "registries"],
   "properties": {
     "name": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "providers": {
+      "description": "MCP providers that should load this skill.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["ads", "sp"]
+      }
     },
     "classification": {
       "enum": ["certified", "reference"]

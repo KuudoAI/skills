@@ -1,4 +1,5 @@
 export type Classification = "certified" | "reference";
+export type Provider = "ads" | "sp";
 export type Origin = "first-party" | "third-party";
 
 export interface ValidationIssue {
@@ -18,6 +19,7 @@ export interface SkillCatalogMetadata {
 
 interface CatalogEntryBase {
   name: string;
+  providers: Provider[];
   classification: Classification;
   maintainers: string[];
   license: string;

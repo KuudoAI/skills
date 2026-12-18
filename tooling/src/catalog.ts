@@ -114,6 +114,7 @@ function renderCatalogArtifacts(entries: CatalogEntry[], skillMetadata: SkillCat
         .sort((left, right) => compareStrings(left.name, right.name))
         .map((entry) => ({
           ...(metadataByName.get(entry.name) ?? { name: entry.name, description: "" }),
+          providers: entry.providers,
           status: entry.classification,
           origin: entry.origin,
           maintainers: entry.maintainers,

@@ -1,5 +1,8 @@
 {
   "name": "amazon-ads-sp-search-term-explorer",
+  "providers": [
+    "ads"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

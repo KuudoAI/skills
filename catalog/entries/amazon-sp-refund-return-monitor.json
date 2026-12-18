@@ -1,5 +1,8 @@
 {
   "name": "amazon-sp-refund-return-monitor",
+  "providers": [
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

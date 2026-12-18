@@ -1,5 +1,8 @@
 {
   "name": "amazon-sp-listing-compliance",
+  "providers": [
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

@@ -1,5 +1,8 @@
 {
   "name": "amazon-sp-stockout-prevention",
+  "providers": [
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

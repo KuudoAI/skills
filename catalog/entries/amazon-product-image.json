@@ -1,5 +1,8 @@
 {
   "name": "amazon-product-image",
+  "providers": [
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [
