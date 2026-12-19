@@ -4,7 +4,7 @@ The generated [`catalog/skills.json`](skills.json) is the repository's machine-r
 
 ## Loading skills by MCP provider
 
-Sync the repository once. Read `catalog/skills.json` and the `skills/` directory from the same commit or release tag. The Claude plugin ZIP omits the catalog.
+Sync the repository once. Read `catalog/skills.json` and the `skills/` directory from the same commit or release tag. The Claude plugin and individual skill ZIPs use these same file lists. They omit the catalog itself.
 
 Each object in `skills` has a top-level `providers` array. Load a skill when the array contains your server's provider ID. Order has no meaning.
 

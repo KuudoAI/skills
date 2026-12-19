@@ -104,7 +104,7 @@ npx skills add https://github.com/KuudoAI/skills/tree/main/skills/<skill-name>
 
 Claude also accepts a single skill as a ZIP upload:
 
-1. Download the skill's archive from the latest release, for example [`amazon-profitability-calculator.zip`](https://github.com/KuudoAI/skills/releases/latest/download/amazon-profitability-calculator.zip); every skill is published as `<skill-name>.zip`. To build one yourself, zip the skill's folder so the folder itself is the ZIP root (`amazon-profitability-calculator/SKILL.md`), not loose files, and keep the folder name unchanged; it must match the skill's `name`.
+1. Download the skill's ZIP from the latest release, for example [`amazon-profitability-calculator.zip`](https://github.com/KuudoAI/skills/releases/latest/download/amazon-profitability-calculator.zip). To build locally with Node.js 22+ and Git, run `npm run package -- dist HEAD` at the repository root. Choose `dist/skills/<skill-name>.zip` and keep its filename unchanged. The packager reads only reviewed files from the committed v2 catalog and preserves the skill folder at the ZIP root.
 2. Open **Customize > Skills**, choose **+ > Create skill > Upload a skill**, and select the ZIP.
 3. Enable the skill. Skills require **Code execution and file creation** under **Settings > Capabilities**; on Team and Enterprise plans an owner controls this.
 
