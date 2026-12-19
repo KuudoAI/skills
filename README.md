@@ -146,7 +146,7 @@ In the Claude Desktop app or claude.ai, add each hosted MCP as a custom connecto
 
 ## Loading skills by MCP provider
 
-MCP servers can sync this repository once and filter [`catalog/skills.json`](catalog/skills.json) by each skill's `providers` array. Use `ads` for Amazon Ads and `sp` for Selling Partner. Shared skills list both. See the [integration example](catalog/README.md#loading-skills-by-mcp-provider) for how to select the packages to load.
+MCP servers can sync this repository once and filter [`catalog/skills.json`](catalog/skills.json) by each skill's `providers` array. Use `ads` for Amazon Ads and `sp` for Selling Partner. Shared skills list both. Serve only the paths in each selected skill's `files` array. See the [catalog v2 migration and loader example](catalog/README.md#migrating-from-v1-to-v2).
 
 ## Skill quality
 

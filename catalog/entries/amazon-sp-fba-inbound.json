@@ -3,6 +3,15 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/carriers-and-shipping.md",
+    "references/operations-and-limits.md",
+    "references/request-shapes.md",
+    "references/special-workflows.md",
+    "references/tool-access.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

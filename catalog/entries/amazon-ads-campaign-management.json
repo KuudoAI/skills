@@ -3,6 +3,18 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/products/amazon-dsp.md",
+    "references/products/full-funnel.md",
+    "references/products/sponsored-brands.md",
+    "references/products/sponsored-display.md",
+    "references/products/sponsored-products.md",
+    "references/products/sponsored-tv.md",
+    "references/v1-entity-model.md",
+    "references/v3-to-v1-translation.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

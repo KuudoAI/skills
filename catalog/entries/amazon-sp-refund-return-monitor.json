@@ -3,6 +3,17 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/account-health-context.md",
+    "references/column-mapping-hints.md",
+    "references/computing-return-rate.md",
+    "references/output-formats.md",
+    "references/reason-interpretation.md",
+    "references/report-template.md",
+    "references/sp-api-data-sources.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

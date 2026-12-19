@@ -4,6 +4,10 @@
     "ads",
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

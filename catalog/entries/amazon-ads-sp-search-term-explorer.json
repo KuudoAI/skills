@@ -3,6 +3,19 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/agent-codegen-patterns.md",
+    "references/agent-codegen-v1.md",
+    "references/attribution-window.md",
+    "references/column-mapping-hints.md",
+    "references/execution-checklist.md",
+    "references/mcp-workflow.md",
+    "references/report-template.md",
+    "references/segment-rules.md",
+    "references/threshold-elicitation.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

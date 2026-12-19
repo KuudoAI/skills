@@ -3,6 +3,17 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/01-asset-specs.md",
+    "references/02-creative-policy.md",
+    "references/03-image-generation.md",
+    "references/04-rejection-triage.md",
+    "references/05-video-assets.md",
+    "references/06-handoff-contract.md",
+    "references/07-assets-api-mcp.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

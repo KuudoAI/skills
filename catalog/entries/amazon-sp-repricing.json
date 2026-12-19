@@ -3,6 +3,17 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/01-sp-api-surfaces.md",
+    "references/02-floor-and-margin.md",
+    "references/03-featured-offer.md",
+    "references/04-rule-design.md",
+    "references/05-report-template.md",
+    "references/06-reference-prices-and-pricing-health.md",
+    "references/07-automate-pricing-rules.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

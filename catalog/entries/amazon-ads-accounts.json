@@ -3,6 +3,12 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/account-relationships.md",
+    "references/identifiers-and-scopes.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

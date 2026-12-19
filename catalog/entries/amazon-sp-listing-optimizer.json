@@ -3,6 +3,26 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/01-policy-rules.md",
+    "references/02-attributes-and-error-codes.md",
+    "references/03-search-optimization.md",
+    "references/04-bullet-intent-scoring.md",
+    "references/05-aplus-content.md",
+    "references/06-patch-construction.md",
+    "references/07-ai-image-generation.md",
+    "references/08-atlas-knowledge-base.md",
+    "references/09-size-charts.md",
+    "references/10-status-and-buyability.md",
+    "references/11-tool-access.md",
+    "references/12-read-patterns.md",
+    "references/13-audit-checklist.md",
+    "references/14-aplus-document-format.md",
+    "scripts/stage_artifact.py",
+    "scripts/validate_image.py"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

@@ -4,6 +4,17 @@
     "ads",
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/formulas.md",
+    "references/inputs.md",
+    "references/period-pnl.md",
+    "references/sourcing.md",
+    "references/us-referral-fees.md",
+    "scripts/margin.py",
+    "scripts/pnl.py"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

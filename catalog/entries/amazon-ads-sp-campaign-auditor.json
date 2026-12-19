@@ -3,6 +3,13 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/audit-rules-and-thresholds.md",
+    "references/mcp-canonical-fields.md",
+    "references/report-template.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

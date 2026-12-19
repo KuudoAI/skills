@@ -3,6 +3,16 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/agent-codegen-patterns.md",
+    "references/b2b-segments.md",
+    "references/column-mapping-hints.md",
+    "references/report-template.md",
+    "references/time-series-trends.md",
+    "scripts/compute_metrics.py"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

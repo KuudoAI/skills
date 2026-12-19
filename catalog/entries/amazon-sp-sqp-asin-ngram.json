@@ -3,6 +3,18 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/amazon-sources.md",
+    "references/asin-rules.md",
+    "references/decision-records.md",
+    "references/opportunity-score-and-qa.md",
+    "references/relevance-and-intent.md",
+    "references/sqp-metrics.md",
+    "references/theme-analysis.md",
+    "scripts/rollup_sqp.py"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

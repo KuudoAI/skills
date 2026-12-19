@@ -28,6 +28,7 @@ export async function scaffoldSkill(root: string, name: string): Promise<string[
   const entry = `${JSON.stringify({
     name,
     providers: [],
+    files: ["SKILL.md", "LICENSE.txt"],
     classification: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],

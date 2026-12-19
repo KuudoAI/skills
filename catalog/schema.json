@@ -3,7 +3,7 @@
   "title": "KuudoAI skills repository catalog entry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "providers", "classification", "origin", "maintainers", "license", "registries"],
+  "required": ["name", "providers", "files", "classification", "origin", "maintainers", "license", "registries"],
   "properties": {
     "name": {
       "type": "string",
@@ -16,6 +16,16 @@
       "uniqueItems": true,
       "items": {
         "enum": ["ads", "sp"]
+      }
+    },
+    "files": {
+      "description": "Reviewed package-relative files for MCP and archive distribution.",
+      "type": "array",
+      "uniqueItems": true,
+      "contains": { "const": "SKILL.md" },
+      "items": {
+        "type": "string",
+        "pattern": "^(?:SKILL[.]md|(?:LICENSE|NOTICE|COPYING)(?:[.](?:txt|md))?|(?:references|assets|scripts)/(?:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*)$"
       }
     },
     "classification": {
