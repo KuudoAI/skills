@@ -3,6 +3,22 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/01-atlas-knowledge-base.md",
+    "references/02-mcp-tool-behaviors.md",
+    "references/03-readiness-checks.md",
+    "references/04-analyses-and-misreadings.md",
+    "references/05-audience-design.md",
+    "references/06-amc-sql-rules.md",
+    "references/07-playbooks.md",
+    "references/08-activation-and-testing.md",
+    "references/09-result-processing.md",
+    "references/10-errors-and-fixes.md",
+    "references/11-reply-formats.md",
+    "references/12-audience-workflow.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

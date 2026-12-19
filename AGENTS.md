@@ -26,7 +26,7 @@ Release notes and the plugin version are generated from commit messages by relea
 ## Boundaries and standards
 
 - Use the [Agent Skills reference site](https://agentskills.io/home) for ecosystem and authoring guidance. The [Agent Skills specification](https://agentskills.io/specification) takes precedence for content under `skills/<skill-name>/`.
-- Keep portable packages in `skills/`; keep KuudoAI governance metadata in `catalog/entries/` and certification cases in `evals/`. The catalog is the repository's user-facing index: generated `catalog/skills.json` combines each skill's Agent Skills frontmatter with its review status, provenance, maintainers, and registry metadata.
+- Keep portable packages in `skills/`; keep KuudoAI governance metadata in `catalog/entries/` and certification cases in `evals/`. The catalog is the repository's user-facing index: generated `catalog/skills.json` combines each skill's Agent Skills frontmatter with its provider assignments, distributable files, review status, provenance, maintainers, and registry metadata. Maintain the package-relative `files` array in each source entry. All skills ship to their assigned providers regardless of certification.
 - Certification, provenance, registry metadata, and client-specific information are repository policy, not required portable-skill metadata.
 - Do not add client-specific files or metadata as a certification requirement.
 - All KuudoAI-authored repository content is licensed under PolyForm Shield 1.0.0; `LICENSE.md` records the terms. Every first-party skill carries `license` frontmatter and a `LICENSE.txt` copied from `templates/LICENSE.txt.tmpl`; keep the copies identical, and set first-party catalog entries to `PolyForm-Shield-1.0.0`.

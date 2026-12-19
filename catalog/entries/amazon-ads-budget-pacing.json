@@ -3,6 +3,17 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/DECISIONS.md",
+    "references/integration.md",
+    "references/phase-math.md",
+    "references/run-input.schema.md",
+    "references/sample_run_input.json",
+    "scripts/allocate.py",
+    "scripts/report.py"
+  ],
   "classification": "certified",
   "origin": "first-party",
   "maintainers": [

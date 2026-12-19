@@ -3,6 +3,12 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/api-calls.md",
+    "references/performance-review.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

@@ -3,6 +3,16 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/01-policy-and-technical-requirements.md",
+    "references/02-special-cases.md",
+    "references/03-suppression-and-troubleshooting.md",
+    "references/04-image-stack-and-merchandising.md",
+    "references/05-fashion-and-beauty.md",
+    "references/06-generation-editing-and-audit.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

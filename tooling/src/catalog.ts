@@ -108,13 +108,14 @@ function renderCatalogArtifacts(entries: CatalogEntry[], skillMetadata: SkillCat
   if (entries.length > 0) {
     const metadataByName = new Map(skillMetadata.map((skill) => [skill.name, skill]));
     artifacts["catalog/skills.json"] = `${JSON.stringify({
-      catalogVersion: 1,
+      catalogVersion: 2,
       skills: entries
         .slice()
         .sort((left, right) => compareStrings(left.name, right.name))
         .map((entry) => ({
           ...(metadataByName.get(entry.name) ?? { name: entry.name, description: "" }),
           providers: entry.providers,
+          files: entry.files.slice().sort(compareStrings),
           status: entry.classification,
           origin: entry.origin,
           maintainers: entry.maintainers,

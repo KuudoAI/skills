@@ -44,11 +44,12 @@ test("publishes Agent Skills discovery metadata in the generated catalog", async
   const artifacts = await generateCatalogArtifacts(root);
   const catalog = JSON.parse(artifacts["catalog/skills.json"]!);
 
-  assert.equal(catalog.catalogVersion, 1);
+  assert.equal(catalog.catalogVersion, 2);
   assert.deepEqual(catalog.skills, [{
     name: "alpha",
     description: "Use when a test needs the alpha fixture.",
     providers: ["ads"],
+    files: ["LICENSE.txt", "SKILL.md"],
     status: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],

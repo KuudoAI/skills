@@ -1,5 +1,5 @@
 {
-  "catalogVersion": 1,
+  "catalogVersion": 2,
   "skills": [
     {
       "name": "amazon-ads-accounts",
@@ -12,6 +12,12 @@
       },
       "providers": [
         "ads"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/account-relationships.md",
+        "references/identifiers-and-scopes.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -33,6 +39,17 @@
       "providers": [
         "ads"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/DECISIONS.md",
+        "references/integration.md",
+        "references/phase-math.md",
+        "references/run-input.schema.md",
+        "references/sample_run_input.json",
+        "scripts/allocate.py",
+        "scripts/report.py"
+      ],
       "status": "certified",
       "origin": "first-party",
       "maintainers": [
@@ -52,6 +69,18 @@
       },
       "providers": [
         "ads"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/products/amazon-dsp.md",
+        "references/products/full-funnel.md",
+        "references/products/sponsored-brands.md",
+        "references/products/sponsored-display.md",
+        "references/products/sponsored-products.md",
+        "references/products/sponsored-tv.md",
+        "references/v1-entity-model.md",
+        "references/v3-to-v1-translation.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -73,6 +102,20 @@
       "providers": [
         "ads"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/inventory_type_mapping.md",
+        "references/step0_gather_inputs.md",
+        "references/step1_query_account.md",
+        "references/step2_create_campaign.md",
+        "references/step3_conversion_tracking.md",
+        "references/step4_query_eligible_tactics.md",
+        "references/step5_create_adgroup.md",
+        "references/step6a_create_ad.md",
+        "references/step6b_create_ad_association.md",
+        "references/step7_activate.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -92,6 +135,17 @@
       },
       "providers": [
         "ads"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/01-asset-specs.md",
+        "references/02-creative-policy.md",
+        "references/03-image-generation.md",
+        "references/04-rejection-triage.md",
+        "references/05-video-assets.md",
+        "references/06-handoff-contract.md",
+        "references/07-assets-api-mcp.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -113,6 +167,22 @@
       "providers": [
         "ads"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/01-atlas-knowledge-base.md",
+        "references/02-mcp-tool-behaviors.md",
+        "references/03-readiness-checks.md",
+        "references/04-analyses-and-misreadings.md",
+        "references/05-audience-design.md",
+        "references/06-amc-sql-rules.md",
+        "references/07-playbooks.md",
+        "references/08-activation-and-testing.md",
+        "references/09-result-processing.md",
+        "references/10-errors-and-fixes.md",
+        "references/11-reply-formats.md",
+        "references/12-audience-workflow.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -132,6 +202,54 @@
       },
       "providers": [
         "ads"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "assets/templates/sb/attributed_purchases.json",
+        "assets/templates/sb/campaign.json",
+        "assets/templates/sb/campaign_placement.json",
+        "assets/templates/sb/keyword.json",
+        "assets/templates/sb/keyword__main.json",
+        "assets/templates/sb/keyword__top_of_search.json",
+        "assets/templates/sb/keyword_placement.json",
+        "assets/templates/sb/prompts.json",
+        "assets/templates/sb/search_term.json",
+        "assets/templates/sb/search_term_impression_share.json",
+        "assets/templates/sd/advertised_product.json",
+        "assets/templates/sd/campaign.json",
+        "assets/templates/sd/matched_target.json",
+        "assets/templates/sd/targeting.json",
+        "assets/templates/sp/audience.json",
+        "assets/templates/sp/campaign.json",
+        "assets/templates/sp/campaign__main.json",
+        "assets/templates/sp/campaign__prior_year.json",
+        "assets/templates/sp/purchased_product.json",
+        "assets/templates/sp/targeting.json",
+        "assets/templates/sp/targeting__main.json",
+        "assets/templates/sp/targeting__top_of_search.json",
+        "assets/templates/sp/video.json",
+        "references/ad-hoc-reporting.md",
+        "references/report-catalog.md",
+        "references/reports/sb/attributed_purchases.md",
+        "references/reports/sb/campaign.md",
+        "references/reports/sb/campaign_placement.md",
+        "references/reports/sb/category_benchmark.md",
+        "references/reports/sb/keyword.md",
+        "references/reports/sb/keyword_placement.md",
+        "references/reports/sb/prompts.md",
+        "references/reports/sb/search_term.md",
+        "references/reports/sb/search_term_impression_share.md",
+        "references/reports/sd/advertised_product.md",
+        "references/reports/sd/campaign.md",
+        "references/reports/sd/matched_target.md",
+        "references/reports/sd/targeting.md",
+        "references/reports/sp/audience.md",
+        "references/reports/sp/campaign.md",
+        "references/reports/sp/purchased_product.md",
+        "references/reports/sp/targeting.md",
+        "references/reports/sp/video.md",
+        "references/workflow.md"
       ],
       "status": "certified",
       "origin": "first-party",
@@ -153,6 +271,12 @@
       "providers": [
         "ads"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/api-calls.md",
+        "references/performance-review.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -171,6 +295,14 @@
       },
       "providers": [
         "ads"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/agent-codegen-patterns.md",
+        "references/benchmarks-and-interpretation.md",
+        "references/column-mapping-hints.md",
+        "references/report-template.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -192,6 +324,13 @@
       "providers": [
         "ads"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/audit-rules-and-thresholds.md",
+        "references/mcp-canonical-fields.md",
+        "references/report-template.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -212,6 +351,19 @@
       "providers": [
         "ads"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/agent-codegen-patterns.md",
+        "references/agent-codegen-v1.md",
+        "references/attribution-window.md",
+        "references/column-mapping-hints.md",
+        "references/execution-checklist.md",
+        "references/mcp-workflow.md",
+        "references/report-template.md",
+        "references/segment-rules.md",
+        "references/threshold-elicitation.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -231,6 +383,16 @@
       },
       "providers": [
         "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/01-policy-and-technical-requirements.md",
+        "references/02-special-cases.md",
+        "references/03-suppression-and-troubleshooting.md",
+        "references/04-image-stack-and-merchandising.md",
+        "references/05-fashion-and-beauty.md",
+        "references/06-generation-editing-and-audit.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -253,6 +415,17 @@
         "ads",
         "sp"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/formulas.md",
+        "references/inputs.md",
+        "references/period-pnl.md",
+        "references/sourcing.md",
+        "references/us-referral-fees.md",
+        "scripts/margin.py",
+        "scripts/pnl.py"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -272,6 +445,15 @@
       },
       "providers": [
         "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/carriers-and-shipping.md",
+        "references/operations-and-limits.md",
+        "references/request-shapes.md",
+        "references/special-workflows.md",
+        "references/tool-access.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -293,6 +475,13 @@
       "providers": [
         "sp"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/regulatory-map.md",
+        "references/seller-assistant.md",
+        "references/seller-questions.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -312,6 +501,26 @@
       },
       "providers": [
         "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/01-policy-rules.md",
+        "references/02-attributes-and-error-codes.md",
+        "references/03-search-optimization.md",
+        "references/04-bullet-intent-scoring.md",
+        "references/05-aplus-content.md",
+        "references/06-patch-construction.md",
+        "references/07-ai-image-generation.md",
+        "references/08-atlas-knowledge-base.md",
+        "references/09-size-charts.md",
+        "references/10-status-and-buyability.md",
+        "references/11-tool-access.md",
+        "references/12-read-patterns.md",
+        "references/13-audit-checklist.md",
+        "references/14-aplus-document-format.md",
+        "scripts/stage_artifact.py",
+        "scripts/validate_image.py"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -333,6 +542,14 @@
       "providers": [
         "sp"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/attachments.md",
+        "references/content-rules.md",
+        "references/message-types.md",
+        "references/tool-access.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -352,6 +569,17 @@
       },
       "providers": [
         "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/account-health-context.md",
+        "references/column-mapping-hints.md",
+        "references/computing-return-rate.md",
+        "references/output-formats.md",
+        "references/reason-interpretation.md",
+        "references/report-template.md",
+        "references/sp-api-data-sources.md"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -373,6 +601,17 @@
       "providers": [
         "sp"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/01-sp-api-surfaces.md",
+        "references/02-floor-and-margin.md",
+        "references/03-featured-offer.md",
+        "references/04-rule-design.md",
+        "references/05-report-template.md",
+        "references/06-reference-prices-and-pricing-health.md",
+        "references/07-automate-pricing-rules.md"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -392,6 +631,16 @@
       },
       "providers": [
         "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/agent-codegen-patterns.md",
+        "references/b2b-segments.md",
+        "references/column-mapping-hints.md",
+        "references/report-template.md",
+        "references/time-series-trends.md",
+        "scripts/compute_metrics.py"
       ],
       "status": "reference",
       "origin": "first-party",
@@ -413,6 +662,18 @@
       "providers": [
         "sp"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/amazon-sources.md",
+        "references/asin-rules.md",
+        "references/decision-records.md",
+        "references/opportunity-score-and-qa.md",
+        "references/relevance-and-intent.md",
+        "references/sqp-metrics.md",
+        "references/theme-analysis.md",
+        "scripts/rollup_sqp.py"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -433,6 +694,13 @@
       "providers": [
         "sp"
       ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/data-sources.md",
+        "references/inbound-gap.md",
+        "scripts/planning_report.py"
+      ],
       "status": "reference",
       "origin": "first-party",
       "maintainers": [
@@ -452,6 +720,10 @@
       "providers": [
         "ads",
         "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md"
       ],
       "status": "reference",
       "origin": "first-party",

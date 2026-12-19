@@ -3,6 +3,13 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/regulatory-map.md",
+    "references/seller-assistant.md",
+    "references/seller-questions.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

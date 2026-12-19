@@ -20,6 +20,7 @@ export interface SkillCatalogMetadata {
 interface CatalogEntryBase {
   name: string;
   providers: Provider[];
+  files: string[];
   classification: Classification;
   maintainers: string[];
   license: string;

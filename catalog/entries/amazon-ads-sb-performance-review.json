@@ -3,6 +3,14 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/agent-codegen-patterns.md",
+    "references/benchmarks-and-interpretation.md",
+    "references/column-mapping-hints.md",
+    "references/report-template.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

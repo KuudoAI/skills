@@ -83,6 +83,7 @@ export function validEntry(name: string): CatalogEntry {
   return {
     name,
     providers: ["ads"],
+    files: ["SKILL.md", "LICENSE.txt"],
     classification: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],
@@ -105,7 +106,7 @@ export function validThirdPartyEntry(name: string): CatalogEntry {
 }
 
 export async function createRepositoryWithValidSkill(name: string): Promise<string> {
-  return createRepository({ [`skills/${name}/SKILL.md`]: validSkillContent(name) });
+  return createRepository({ [`skills/${name}/SKILL.md`]: validSkillContent(name), [`skills/${name}/LICENSE.txt`]: "Test license" });
 }
 
 export async function createCompleteRepository(name: string, entry = validEntry(name)): Promise<string> {
@@ -121,6 +122,7 @@ export async function createCatalogRepository(entries: CatalogEntry[]): Promise<
     const skillPath = join(root, "skills", entry.name, "SKILL.md");
     await mkdir(dirname(skillPath), { recursive: true });
     await writeFile(skillPath, validSkillContent(entry.name), "utf8");
+    await writeFile(join(dirname(skillPath), "LICENSE.txt"), "Test license");
     await writeJson(root, `catalog/entries/${entry.name}.json`, entry);
     await writeJson(root, `evals/${entry.name}/trigger-cases.json`, []);
   }

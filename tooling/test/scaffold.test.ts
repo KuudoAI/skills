@@ -25,6 +25,7 @@ test("scaffolds a first-party reference skill without optional directories", asy
   assert.deepEqual(JSON.parse(await read(root, "catalog/entries/release-notes.json")), {
     name: "release-notes",
     providers: [],
+    files: ["SKILL.md", "LICENSE.txt"],
     classification: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],

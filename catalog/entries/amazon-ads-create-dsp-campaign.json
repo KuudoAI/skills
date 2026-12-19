@@ -3,6 +3,20 @@
   "providers": [
     "ads"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/inventory_type_mapping.md",
+    "references/step0_gather_inputs.md",
+    "references/step1_query_account.md",
+    "references/step2_create_campaign.md",
+    "references/step3_conversion_tracking.md",
+    "references/step4_query_eligible_tactics.md",
+    "references/step5_create_adgroup.md",
+    "references/step6a_create_ad.md",
+    "references/step6b_create_ad_association.md",
+    "references/step7_activate.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

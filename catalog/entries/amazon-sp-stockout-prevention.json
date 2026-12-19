@@ -3,6 +3,13 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/data-sources.md",
+    "references/inbound-gap.md",
+    "scripts/planning_report.py"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

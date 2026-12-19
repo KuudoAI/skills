@@ -4,7 +4,8 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import type { ErrorObject, ValidateFunction } from "ajv";
-import { collectMarkdownReferences } from "./markdown.js";
+import { validateDistribution } from "./distribution.js";
+import { collectMarkdownReferences, decodeLocalPath } from "./markdown.js";
 import { isRecord, parseSkillDocument } from "./frontmatter.js";
 import { isSemanticVersion } from "./semver.js";
 import { isClassification, isSkillName, maximumSkillNameLength } from "./types.js";
@@ -132,6 +133,11 @@ export async function loadValidatedRepository(root: string): Promise<ValidatedRe
   validateCatalogRelationships(skillDirectories, catalogRecords, issues);
   validateEvaluationRelationships(catalogRecords, evaluations, issues);
   await validateAmazonAdsAccountRecovery(root, skillDirectories, catalogRecords, issues);
+  for (const { entry } of catalogRecords) {
+    if (entry && skillDirectories.includes(join("skills", entry.name))) {
+      issues.push(...await validateDistribution(root, entry));
+    }
+  }
 
   return {
     catalogEntries: catalogRecords.flatMap((record) => record.entry === null ? [] : [record.entry]),
@@ -719,16 +725,6 @@ async function validateSkillTreeSymlinks(
     if (entry.isDirectory()) {
       await validateSkillTreeSymlinks(skillRoot, target, displayPath, issues);
     }
-  }
-}
-
-function decodeLocalPath(url: string): string | null {
-  const separatorIndex = url.search(/[?#]/);
-  const path = separatorIndex === -1 ? url : url.slice(0, separatorIndex);
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return null;
   }
 }
 

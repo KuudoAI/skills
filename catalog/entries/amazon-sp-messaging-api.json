@@ -3,6 +3,14 @@
   "providers": [
     "sp"
   ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/attachments.md",
+    "references/content-rules.md",
+    "references/message-types.md",
+    "references/tool-access.md"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [
