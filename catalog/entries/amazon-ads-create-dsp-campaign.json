@@ -1,5 +1,8 @@
 {
   "name": "amazon-ads-create-dsp-campaign",
+  "providers": [
+    "ads"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

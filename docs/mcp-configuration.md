@@ -8,6 +8,8 @@ user/client config -> client connects -> MCP discovery -> skill uses actual expo
 
 The client owns configuration, authentication, connection, and discovery of native tools, resources, and prompts. The suite does not read or modify client config files, store credentials, or guess tool names. Credentials remain in the client's supported secret or configuration system.
 
+If you maintain an MCP server, see [Loading skills by MCP provider](../catalog/README.md#loading-skills-by-mcp-provider) to select Amazon Ads or Selling Partner packages from a single checkout.
+
 ## Configure the client
 
 - Claude Desktop and claude.ai users add remote MCP servers, such as Kuudo's hosted Amazon MCPs, as connectors: **Customize > Connectors > + Add > Add custom connector** with the server's HTTPS URL. Kuudo's managed endpoints are `https://ads.kuudo.com/mcp` (Amazon Ads, including Amazon Marketing Cloud), `https://sp.kuudo.com/mcp` (Seller Central and Vendor Central), and `https://iris.kuudo.com/mcp` (Amazon Agent Iris, for images and video); sign in with a Kuudo account, then for Amazon Ads and Selling Partner authorize the Amazon account in Kuudo under **Authorizations > Connect Amazon**. See [Kuudo managed MCP](https://www.kuudo.com/docs/managed-mcp/). On Team and Enterprise plans an owner adds connectors for the organization first. Connectors follow your account to web, desktop, and mobile.

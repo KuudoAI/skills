@@ -1,5 +1,8 @@
 {
   "name": "amazon-ads-sb-performance-review",
+  "providers": [
+    "ads"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

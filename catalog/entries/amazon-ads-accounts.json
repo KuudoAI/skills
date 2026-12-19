@@ -1,5 +1,8 @@
 {
   "name": "amazon-ads-accounts",
+  "providers": [
+    "ads"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

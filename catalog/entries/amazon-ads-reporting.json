@@ -1,5 +1,8 @@
 {
   "name": "amazon-ads-reporting",
+  "providers": [
+    "ads"
+  ],
   "classification": "certified",
   "origin": "first-party",
   "maintainers": [

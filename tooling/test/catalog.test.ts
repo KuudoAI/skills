@@ -48,12 +48,29 @@ test("publishes Agent Skills discovery metadata in the generated catalog", async
   assert.deepEqual(catalog.skills, [{
     name: "alpha",
     description: "Use when a test needs the alpha fixture.",
+    providers: ["ads"],
     status: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],
     registries: {},
     governanceLicense: "UNLICENSED",
   }]);
+});
+
+test("publishes explicit provider assignments for shared and single-provider skills", async () => {
+  const root = await createCatalogRepository([
+    validEntry("campaigns"),
+    { ...validThirdPartyEntry("listings"), providers: ["sp"] },
+    { ...validEntry("margins"), providers: ["ads", "sp"] },
+  ]);
+  const artifacts = await generateCatalogArtifacts(root);
+  const { skills } = JSON.parse(artifacts["catalog/skills.json"]!);
+
+  assert.deepEqual(skills.map(({ name, providers }: { name: string; providers: string[] }) => [name, providers]), [
+    ["campaigns", ["ads"]],
+    ["listings", ["sp"]],
+    ["margins", ["ads", "sp"]],
+  ]);
 });
 
 test("sorts multiple skills alphabetically within the same group", async () => {

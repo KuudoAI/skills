@@ -1,5 +1,9 @@
 {
   "name": "amazon-profitability-calculator",
+  "providers": [
+    "ads",
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

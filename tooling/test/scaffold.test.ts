@@ -24,6 +24,7 @@ test("scaffolds a first-party reference skill without optional directories", asy
   assert.match(await read(root, "skills/release-notes/SKILL.md"), /Author the skill instructions before requesting certification\./);
   assert.deepEqual(JSON.parse(await read(root, "catalog/entries/release-notes.json")), {
     name: "release-notes",
+    providers: [],
     classification: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],

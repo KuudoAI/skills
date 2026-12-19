@@ -1,5 +1,8 @@
 {
   "name": "amazon-sp-sales-traffic-analyzer",
+  "providers": [
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

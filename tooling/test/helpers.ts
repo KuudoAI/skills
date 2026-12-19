@@ -82,6 +82,7 @@ export async function commitFiles(root: string, message: string, files: Record<s
 export function validEntry(name: string): CatalogEntry {
   return {
     name,
+    providers: ["ads"],
     classification: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],

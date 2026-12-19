@@ -128,6 +128,14 @@ test("requires the catalog filename to match the entry name", async () => {
   assert.match(formatIssues(await validateRepository(root)), /filename must match its name/);
 });
 
+test("requires a nonempty array of distinct, supported providers", async () => {
+  const root = await createCompleteRepository("alpha");
+  for (const providers of [undefined, [], "ads", ["ads", "ads"], ["sp", "unknown"]]) {
+    await writeJson(root, "catalog/entries/alpha.json", { ...validEntry("alpha"), providers });
+    assert.match(formatIssues(await validateRepository(root)), /providers/, String(providers));
+  }
+});
+
 test("rejects catalog entries without maintainers", async () => {
   const root = await createCompleteRepository("alpha", { ...validEntry("alpha"), maintainers: [] });
 

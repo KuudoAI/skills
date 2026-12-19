@@ -1,5 +1,8 @@
 {
   "name": "amazon-sp-sqp-asin-ngram",
+  "providers": [
+    "sp"
+  ],
   "classification": "reference",
   "origin": "first-party",
   "maintainers": [

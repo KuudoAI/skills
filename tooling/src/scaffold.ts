@@ -27,6 +27,7 @@ export async function scaffoldSkill(root: string, name: string): Promise<string[
     .replaceAll("__SKILL_TITLE__", toTitle(name));
   const entry = `${JSON.stringify({
     name,
+    providers: [],
     classification: "reference",
     origin: "first-party",
     maintainers: ["KuudoAI"],
