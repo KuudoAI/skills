@@ -8,7 +8,7 @@
       "compatibility": "Requires an Amazon Ads MCP exposing list_identities, allv1_QueryAdvertiserAccount, ac_listProfiles, ac_getProfileById, ac_getManagerAccountsForUser, and allv1_QueryAccountLink (such as the Kuudo Amazon Ads MCP). Conceptual questions need no tools.",
       "metadata": {
         "display-name": "Amazon Ads Accounts",
-        "version": "1.2.1"
+        "version": "1.3.0"
       },
       "providers": [
         "ads"
@@ -28,7 +28,7 @@
       "compatibility": "Requires Python 3.10+. Offline proposals use bundled JSON inputs; live reads and writes require an Amazon Ads integration. Optional warehouse and sandbox runners may supply actuals or scheduled execution.",
       "metadata": {
         "display-name": "Amazon Ads Budget Pacing",
-        "version": "0.3.1"
+        "version": "0.4.0"
       },
       "providers": [
         "ads"
@@ -48,7 +48,7 @@
       "compatibility": "Requires an Amazon Ads MCP server exposing the unified v1 campaign-management tools (allv1_Query/Create/Update/Delete for campaigns, ad groups, ads, targets, and ad associations) plus their product-scoped sibling tools (spv1_/sbv1_/sdv1_/stv1_/dspv1_), which carry the authoritative schemas and are the write path for campaign budgets. FULL_FUNNEL has no product-scoped tools; it is read through allv1_* and only its campaign settings are edited. Offline v3-to-v1 translation needs no integration.",
       "metadata": {
         "display-name": "Amazon Ads Campaign Management",
-        "version": "0.1.0"
+        "version": "0.2.0"
       },
       "providers": [
         "ads"
@@ -67,7 +67,7 @@
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
       "metadata": {
         "display-name": "Amazon Ads Create DSP Campaign",
-        "version": "2.2.2",
+        "version": "2.3.0",
         "visibility": "public"
       },
       "providers": [
@@ -88,7 +88,7 @@
       "compatibility": "Creative specs and policy work standalone. Registering assets requires the Amazon Ads MCP (code-mode meta-tools) plus an out-of-band HTTP PUT for the upload step; image generation requires an image tool.",
       "metadata": {
         "display-name": "Amazon Ads Creative Assets",
-        "version": "0.4.3"
+        "version": "0.5.0"
       },
       "providers": [
         "ads"
@@ -108,7 +108,7 @@
       "compatibility": "Running queries and building audiences requires an Amazon Ads MCP exposing the amc_* tools and account discovery (such as the Kuudo Amazon Ads MCP), plus a client that can download an HTTPS file. Amazon Agent Atlas is optional; bundled playbooks cover its absence. Planning and SQL drafting need no tools.",
       "metadata": {
         "display-name": "Amazon Marketing Cloud",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "providers": [
         "ads"
@@ -128,7 +128,7 @@
       "compatibility": "Offline request generation needs no integration; live operations require access to an Amazon Ads API client with unified/v1 reporting capabilities.",
       "metadata": {
         "display-name": "Amazon Ads Reporting",
-        "version": "0.4.4"
+        "version": "0.5.0"
       },
       "providers": [
         "ads"
@@ -148,7 +148,7 @@
       "compatibility": "Requires an Amazon Ads MCP server exposing the unified v1 campaign-management tools (create, query, update, and delete for campaigns, ad groups, targets, and ads); performance reviews also need unified v1 reporting. Servers built from Amazon's spec before the October 30, 2026 beta may reject or drop ENGAGEMENT and customerActionSettings; the skill notes the gap and verifies from Amazon's responses instead.",
       "metadata": {
         "display-name": "Amazon Ads Review Requests",
-        "version": "0.1.1"
+        "version": "0.2.0"
       },
       "providers": [
         "ads"
@@ -167,7 +167,7 @@
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
       "metadata": {
         "display-name": "Amazon Ads Sponsored Brands Performance Review",
-        "version": "0.2.1"
+        "version": "0.3.0"
       },
       "providers": [
         "ads"
@@ -187,7 +187,7 @@
       "compatibility": "Requires a configured Amazon Ads MCP connection with reporting access, plus a client that can download an HTTPS file (local Python, a shell, or a code tool). Account discovery and report creation depend on the tools and schemas exposed by that server.",
       "metadata": {
         "display-name": "Amazon Ads Sponsored Products Campaign Auditor",
-        "version": "0.5.0"
+        "version": "0.6.0"
       },
       "providers": [
         "ads"
@@ -207,7 +207,7 @@
       "compatibility": "Requires an Amazon Ads MCP exposing ac_listProfiles, allv1_QueryAdvertiserAccount, allv1_AdsApiv1CreateReport, and allv1_AdsApiv1RetrieveReport (such as the Kuudo Amazon Ads MCP), plus a client-side execution facility that can fetch an HTTPS URL and parse CSV.",
       "metadata": {
         "display-name": "Amazon Ads Sponsored Products Search Term Explorer",
-        "version": "0.5.4"
+        "version": "0.6.0"
       },
       "providers": [
         "ads"
@@ -247,7 +247,7 @@
       "compatibility": "Amazon SP-API MCP (meta-tool pattern) for live fee estimates, returns, storage and settlement data; Amazon Ads MCP for the advertising line. Both optional - without them the skill runs in manual mode on seller-supplied fees and labels the output as such. Scripts need Python 3 only, no dependencies.",
       "metadata": {
         "display-name": "Amazon Profitability Calculator",
-        "version": "0.2.1"
+        "version": "0.3.0"
       },
       "providers": [
         "ads",
@@ -268,7 +268,7 @@
       "compatibility": "Requires an SP-API MCP server exposing Fulfillment Inbound v2024-03-20 operations, plus the v0 getLabels and getBillOfLading operations for shipment labels. Without a server the skill can only explain the process.",
       "metadata": {
         "display-name": "Amazon SP FBA Inbound",
-        "version": "0.2.3"
+        "version": "0.3.0"
       },
       "providers": [
         "sp"
@@ -288,7 +288,7 @@
       "compatibility": "Uses the Listings Restrictions API (getListingsRestrictions) on an SP-API MCP server. Where the host also exposes Amazon's Seller Assistant (Amazon's Selling Partner connector does), it can confirm current rules live; without it the gate runs on the bundled regulatory map and says so. Without any server it can still classify and ask, but can't check gating.",
       "metadata": {
         "display-name": "Amazon SP Listing Compliance",
-        "version": "0.1.3"
+        "version": "0.2.0"
       },
       "providers": [
         "sp"
@@ -308,7 +308,7 @@
       "compatibility": "Requires an SP-API MCP server exposing Listings Items (getListingsItem, searchListingsItems, patchListingsItem) and Catalog Items; Product Type Definitions, FBA Inventory, A+ Content, and Uploads operations are used when present. AI image and video work uses Amazon Agent Iris when connected, or else the user's own image-model key and a storage bucket. The bundled Python scripts need a host that can run them.",
       "metadata": {
         "display-name": "Amazon SP Listing Optimizer",
-        "version": "1.3.0"
+        "version": "1.4.0"
       },
       "providers": [
         "sp"
@@ -328,7 +328,7 @@
       "compatibility": "Requires an SP-API MCP server exposing the Messaging API v1 operations, plus Orders to look up orders. Attachments also need the Uploads API createUploadDestinationForResource and a host shell (curl, openssl) to upload the file to the returned URL. The seller's app needs the Buyer Communication role. Without a server the skill can only draft and explain.",
       "metadata": {
         "display-name": "Amazon SP Buyer Messaging",
-        "version": "0.2.2"
+        "version": "0.3.0"
       },
       "providers": [
         "sp"
@@ -348,7 +348,7 @@
       "compatibility": "Works from provided tabular exports without a live integration. Live retrieval requires a client-configured Amazon Selling Partner API integration exposing current report operations; document, spreadsheet, or dashboard delivery requires corresponding host capabilities.",
       "metadata": {
         "display-name": "Amazon SP Refund and Return Monitor",
-        "version": "0.7.1"
+        "version": "0.8.0"
       },
       "providers": [
         "sp"
@@ -368,7 +368,7 @@
       "compatibility": "Amazon SP-API MCP (meta-tool pattern) for pricing, fees, listings, and reports. Degrades to advisory mode without it, where floors and competitive position depend entirely on seller-supplied figures.",
       "metadata": {
         "display-name": "Amazon SP Repricing",
-        "version": "0.3.0"
+        "version": "0.4.0"
       },
       "providers": [
         "sp"
@@ -388,7 +388,7 @@
       "compatibility": "Requires Python 3.10+ and a writable filesystem to run the bundled analyzer and create report artifacts.",
       "metadata": {
         "display-name": "Amazon SP Sales and Traffic Analyzer",
-        "version": "0.5.2"
+        "version": "0.6.0"
       },
       "providers": [
         "sp"
@@ -408,7 +408,7 @@
       "compatibility": "Optional deterministic rollup helper requires Python 3.10+ (standard library only). Supplied SQP and product evidence work without live tools.",
       "metadata": {
         "display-name": "Amazon SP Search Query Performance ASIN N-grams",
-        "version": "2.1.2"
+        "version": "2.2.0"
       },
       "providers": [
         "sp"
@@ -428,7 +428,7 @@
       "compatibility": "Requires an SP-API MCP server exposing FBA Inventory (getInventorySummaries), Sales (getOrderMetrics), and Fulfillment Inbound v2024-03-20 reads. Amazon's planning report also needs the Reports API and a host that can run the bundled Python 3.9+ script with outbound HTTPS. Charts render only where the host supports artifacts.",
       "metadata": {
         "display-name": "Amazon SP FBA Stockout Prevention",
-        "version": "0.2.2"
+        "version": "0.3.0"
       },
       "providers": [
         "sp"
@@ -447,7 +447,7 @@
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
       "metadata": {
         "display-name": "Using Kuudo",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "providers": [
         "ads",
