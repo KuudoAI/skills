@@ -133,6 +133,10 @@ test("release workflow validates main before release-please opens or publishes a
   assert.equal(tagCheckout?.if, created);
   assert.equal(tagCheckout?.with?.ref, "${{ steps.release.outputs.tag_name }}");
   assert.equal(tagCheckout?.with?.["persist-credentials"], false);
+  const releaseNode = releaseSteps.find((step) => usesAction(step, SETUP_NODE));
+  assert.equal(releaseNode?.if, created);
+  assert.equal(releaseNode?.with?.["node-version"], 22);
+  assert.equal(releaseNode?.with?.["package-manager-cache"], false);
   const build = releaseSteps.find((step) => step.run === "bash scripts/package.sh dist");
   assert.equal(build?.if, created);
   const upload = releaseSteps.find((step) => step.run?.startsWith("gh release upload"));

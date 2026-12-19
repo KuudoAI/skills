@@ -4,6 +4,8 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "strict": true,
+    "allowJs": true,
+    "checkJs": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
@@ -15,6 +17,7 @@
     ]
   },
   "include": [
-    "tooling/**/*.ts"
+    "tooling/**/*.ts",
+    "scripts/package.mjs"
   ]
 }

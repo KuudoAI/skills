@@ -13,3 +13,9 @@ On 2026-12-19 we replayed the prompts below against the revised guides in separa
 Run `python3 -B -m unittest discover -s skills/amazon-ads-accounts/tests -p test_http_scope.py` for the six deterministic HTTP simulator checks. All six passed. Only the empty global filter diagnostic is pinned to hosted wording among malformed nested filters.
 
 These checks used synthetic data. No live Amazon writes or hosted two-identity checks ran. The Tessl export contained 283 scenarios including live cases. Export checks scenario generation only.
+
+## Catalog and packages
+
+Ran the [loader example](../catalog/README.md#migrating-from-v1-to-v2) against a Git archive of [`679847b`](https://github.com/KuudoAI/skills/commit/679847b3ae4931cd68d79eb58de9dbc3037dd55c), the catalog v2 commit reviewed in [#85](https://github.com/KuudoAI/skills/pull/85). Both provider maps resolved every listed path, covering 226 distinct files in 23 skills. Ads selected 13 and Selling Partner selected 12. Both selected `using-kuudo` and `amazon-profitability-calculator`. Removing a manifest caused each loader invocation to fail.
+
+The maintainer confirmed compatibility for both upstream loaders in [#81](https://github.com/KuudoAI/skills/issues/81). The local test used the PR commit. For distribution, pin the catalog and packages to the same merged commit or release tag. Hosted deployment was outside this test.
