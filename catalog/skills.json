@@ -8,7 +8,7 @@
       "compatibility": "Requires an Amazon Ads MCP exposing list_identities, allv1_QueryAdvertiserAccount, ac_listProfiles, ac_getProfileById, ac_getManagerAccountsForUser, and allv1_QueryAccountLink (such as the Kuudo Amazon Ads MCP). Conceptual questions need no tools.",
       "metadata": {
         "display-name": "Amazon Ads Accounts",
-        "version": "1.3.0"
+        "version": "1.3.1"
       },
       "providers": [
         "ads"
@@ -65,7 +65,7 @@
       "compatibility": "Requires an Amazon Ads MCP server exposing the unified v1 campaign-management tools (allv1_Query/Create/Update/Delete for campaigns, ad groups, ads, targets, and ad associations) plus their product-scoped sibling tools (spv1_/sbv1_/sdv1_/stv1_/dspv1_), which carry the authoritative schemas and are the write path for campaign budgets. FULL_FUNNEL has no product-scoped tools; it is read through allv1_* and only its campaign settings are edited. Offline v3-to-v1 translation needs no integration.",
       "metadata": {
         "display-name": "Amazon Ads Campaign Management",
-        "version": "0.2.0"
+        "version": "0.2.1"
       },
       "providers": [
         "ads"
@@ -162,7 +162,7 @@
       "compatibility": "Running queries and building audiences requires an Amazon Ads MCP exposing the amc_* tools and account discovery (such as the Kuudo Amazon Ads MCP), plus a client that can download an HTTPS file. Amazon Agent Atlas is optional; bundled playbooks cover its absence. Planning and SQL drafting need no tools.",
       "metadata": {
         "display-name": "Amazon Marketing Cloud",
-        "version": "0.7.0"
+        "version": "0.8.0"
       },
       "providers": [
         "ads"
@@ -263,10 +263,10 @@
       "name": "amazon-ads-review-requests",
       "description": "Launch, manage, and review Amazon Ads Review Requests campaigns (US beta): the Sponsored Products ad product that shows verified purchasers a \"How was your item?\" card and charges only when a shopper leaves a rating or review. Creates the ENGAGEMENT-goal campaign, ad group, required THEME target, and one REVIEW_REQUEST ad per ASIN after one approval. Also lists these campaigns, adds or pauses ASINs, changes bids, budgets, and dates, and reports reviews, written reviews, star rating, and cost per review. Use whenever someone wants more ratings or reviews for a product through Amazon Ads, a new launch needs reviews, or they mention Review Requests, review request ads, an ENGAGEMENT campaign, or cost per review, even without naming the ad product. Not for the free per-order \"Request a Review\" button or Solicitations API, Amazon Vine, buyer messages, or regular Sponsored Products campaigns.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
-      "compatibility": "Requires an Amazon Ads MCP server exposing the unified v1 campaign-management tools (create, query, update, and delete for campaigns, ad groups, targets, and ads); performance reviews also need unified v1 reporting. Servers built from Amazon's spec before the October 30, 2026 beta may reject or drop ENGAGEMENT and customerActionSettings; the skill notes the gap and verifies from Amazon's responses instead.",
+      "compatibility": "Requires Amazon Ads MCP merged v1 tools for campaigns, ad groups, targets and ads with ENGAGEMENT and REVIEW_REQUEST support. Performance reviews also require unified v1 reporting.",
       "metadata": {
         "display-name": "Amazon Ads Review Requests",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "providers": [
         "ads"
@@ -497,7 +497,7 @@
       "compatibility": "Requires an SP-API MCP server exposing Listings Items (getListingsItem, searchListingsItems, patchListingsItem) and Catalog Items; Product Type Definitions, FBA Inventory, A+ Content, and Uploads operations are used when present. AI image and video work uses Amazon Agent Iris when connected, or else the user's own image-model key and a storage bucket. The bundled Python scripts need a host that can run them.",
       "metadata": {
         "display-name": "Amazon SP Listing Optimizer",
-        "version": "1.4.0"
+        "version": "1.5.0"
       },
       "providers": [
         "sp"
@@ -534,10 +534,10 @@
       "name": "amazon-sp-messaging-api",
       "description": "Send order-scoped messages from an Amazon seller to a buyer with the SP-API Messaging API: check which message types an order allows, pick the right one, draft the text in the buyer's language within Amazon's content rules, attach invoices, warranties, or legally required documents, and send only after the seller approves an exact preview. Handles one order or a batch. Use whenever a seller wants to contact, notify, or message a buyer about an order: a delay or unexpected problem, confirming customization, delivery scheduling, an order question before shipping, a Home Services visit, a digital access key, or sending an invoice, warranty, or legal disclosure, even if they only say \"let the customer know\" or \"email the buyer\". Do not use for requesting reviews or seller feedback (Solicitations API), reading or replying to the buyer-seller inbox, marketing or promotional messages, A-to-z claims, returns, refunds, or Vendor (1P) orders.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
-      "compatibility": "Requires an SP-API MCP server exposing the Messaging API v1 operations, plus Orders to look up orders. Attachments also need the Uploads API createUploadDestinationForResource and a host shell (curl, openssl) to upload the file to the returned URL. The seller's app needs the Buyer Communication role. Without a server the skill can only draft and explain.",
+      "compatibility": "Requires an SP-API MCP server exposing the Messaging API v1 operations, plus Orders 2026-01-01 for order lookup. Attachments also need the Uploads API createUploadDestinationForResource and a host shell (curl, openssl) to upload the file to the returned URL. The seller's app needs the Buyer Communication role. Without a server the skill can only draft and explain.",
       "metadata": {
         "display-name": "Amazon SP Buyer Messaging",
-        "version": "0.3.0"
+        "version": "0.4.0"
       },
       "providers": [
         "sp"
