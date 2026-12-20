@@ -11,9 +11,9 @@
     "references/decision-records.md",
     "references/opportunity-score-and-qa.md",
     "references/relevance-and-intent.md",
+    "references/report-acquisition.md",
     "references/sqp-metrics.md",
-    "references/theme-analysis.md",
-    "scripts/rollup_sqp.py"
+    "references/theme-analysis.md"
   ],
   "classification": "reference",
   "origin": "first-party",

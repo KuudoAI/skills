@@ -30,5 +30,17 @@
   {
     "query": "Find recurring phrases across my SQP queries and give me one exact listing change or tell me to leave it alone.",
     "should_trigger": true
+  },
+  {
+    "query": "I have Brand Analytics access but no export. Pull last week's Search Catalog Performance, then get SQP for the active ASINs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the click and purchase funnel for recurring phrases in this SQP CSV without recommending listing changes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Download my settlement report and explain the payout.",
+    "should_trigger": false
   }
 ]
