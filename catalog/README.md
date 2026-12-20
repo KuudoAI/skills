@@ -62,9 +62,10 @@ All paths below are relative to the skill's `scripts/` directory. Helpers run on
 | Budget pacing | `allocate.py` and `report.py` require Python 3.10+ | Prepare inputs. Stop before proposing amounts or writing changes. |
 | Profitability | `margin.py` and `pnl.py` require Python 3 | Explain inputs and request computed results. |
 | Listing optimizer | `validate_image.py` needs Pillow. Optional `stage_artifact.py` needs approved storage, credentials and the matching SDK below. | Request a validated asset and an approved URL. Preserve preview and approval steps. |
-| Sales and traffic | `compute_metrics.py` needs Python 3.10+ and writable storage | Request computed metrics and limit findings to verified data. |
-| SQP n-grams | Optional `rollup_sqp.py` needs Python 3.10+ | Use the documented aggregation rules or request rollups. |
+| Sales and traffic | Optional `compute_metrics.py` example uses Python 3.10+ | Compute in memory or use verified aggregates and answer inline. |
 | Stockout prevention | `planning_report.py` needs Python and report access | Label estimates and explain partial coverage. |
+
+SQP analysis includes optional code examples in the [acquisition](../skills/amazon-sp-sqp-asin-ngram/references/report-acquisition.md) and [theme](../skills/amazon-sp-sqp-asin-ngram/references/theme-analysis.md) references. Clients may implement the calculations in their own environment. No standalone SQP script is required or distributed.
 
 For image staging install only the SDK for the chosen destination. S3 uses `boto3`, Google Cloud Storage uses `google-cloud-storage`, Cloudinary uses `cloudinary`, and Google Drive uses `google-api-python-client` and `google-auth`. Confirm permission to expose the image to Amazon before staging. See the [image workflow](../skills/amazon-sp-listing-optimizer/references/07-ai-image-generation.md) for configuration and access rules.
 

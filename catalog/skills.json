@@ -622,12 +622,12 @@
     },
     {
       "name": "amazon-sp-sales-traffic-analyzer",
-      "description": "Use when analyzing Amazon Seller Central Sales & Traffic Business Reports or GET_SALES_AND_TRAFFIC_REPORT data for traffic, conversion, ordered sales, ASIN performance, daily trends, or optional Amazon Business B2B segmentation.",
+      "description": "Analyze Amazon seller Sales and Traffic, ASIN performance, Featured Offer exposure, conversion, daily trends and B2B mix from Data Kiosk, Reports API or Seller Central Business Reports. Live access requires the Brand Analytics role. Route Ads reporting to amazon-ads-reporting, SQP to amazon-sp-sqp-asin-ngram, returns to amazon-sp-refund-return-monitor and repricing to amazon-sp-repricing.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
-      "compatibility": "Requires Python 3.10+ and a writable filesystem to run the bundled analyzer and create report artifacts.",
+      "compatibility": "Live analysis needs authorized SP-API access and a way to process report documents. Supplied exports or compact aggregates also work. Python and writable storage are optional.",
       "metadata": {
         "display-name": "Amazon SP Sales and Traffic Analyzer",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "providers": [
         "sp"
@@ -635,7 +635,7 @@
       "files": [
         "LICENSE.txt",
         "SKILL.md",
-        "references/agent-codegen-patterns.md",
+        "references/acquisition.md",
         "references/b2b-segments.md",
         "references/column-mapping-hints.md",
         "references/report-template.md",
@@ -652,12 +652,12 @@
     },
     {
       "name": "amazon-sp-sqp-asin-ngram",
-      "description": "Analyze Amazon Search Query Performance (SQP) exports by ASIN and recurring n-gram themes to select specific evidence-backed listing tests or no-change decisions. Use for Brand Analytics, search visibility, organic-rank questions, and query/product opportunity analysis. Explain SQP's limits on organic position. For Ads-only search terms, bids or negatives, use amazon-ads-sp-search-term-explorer instead.\n",
+      "description": "Fetch and analyze Amazon Search Query Performance (SQP) by ASIN using Brand Analytics access (role and Brand Registry) or a supplied SQP export. Use for Search Catalog Performance, query coverage, funnel comparisons, recurring search phrases (n-grams), organic-rank questions and evidence-backed listing tests. For Ads-only search terms, bids or negatives, use amazon-ads-sp-search-term-explorer instead.\n",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
-      "compatibility": "Optional deterministic rollup helper requires Python 3.10+ (standard library only). Supplied SQP and product evidence work without live tools.",
+      "compatibility": "Live acquisition needs authorized Selling Partner Reports API access and a client that can download report documents. Supplied SQP JSON or CSV works offline. No particular programming language is required.",
       "metadata": {
         "display-name": "Amazon SP Search Query Performance ASIN N-grams",
-        "version": "2.2.0"
+        "version": "2.3.0"
       },
       "providers": [
         "sp"
@@ -670,9 +670,9 @@
         "references/decision-records.md",
         "references/opportunity-score-and-qa.md",
         "references/relevance-and-intent.md",
+        "references/report-acquisition.md",
         "references/sqp-metrics.md",
-        "references/theme-analysis.md",
-        "scripts/rollup_sqp.py"
+        "references/theme-analysis.md"
       ],
       "status": "reference",
       "origin": "first-party",

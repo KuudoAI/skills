@@ -6,7 +6,7 @@
   "files": [
     "LICENSE.txt",
     "SKILL.md",
-    "references/agent-codegen-patterns.md",
+    "references/acquisition.md",
     "references/b2b-segments.md",
     "references/column-mapping-hints.md",
     "references/report-template.md",
