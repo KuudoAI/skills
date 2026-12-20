@@ -58,6 +58,7 @@ Choose PARENT or SKU for that requested grain. WEEK and MONTH can change the eff
 2. On completion, obtain the document for the result ID. Use a permitted download capability promptly. Keep signed URLs private. If a link expires, refresh document access with the existing ID. Use available verified views if another is blocked.
 3. Process in memory. Reports indicates compression via `compressionAlgorithm`, Data Kiosk via HTTP `Content-Encoding`. Some clients already decode gzip. Decompress remaining gzip bytes (`1f 8b`) once before UTF-8 parsing. Never persist unencrypted query results, including temporary files.
 4. Parse Reports as a JSON object and validate `reportSpecification` (type, marketplace, times and options) and both arrays. Parse Data Kiosk as one JSON object per nonblank line. Check the returned marketplace, dates, granularity, duplicate keys and currency against the request before combining views. Reject mismatched scopes. Report partial coverage and missing fields.
+5. For DAY rows, compare the distinct reporting dates against the inclusive interval from `reportSpecification.dataStartTime` through `dataEndTime` or the Data Kiosk query's `startDate` through `endDate`. With compact inputs, verify the first and last dates, distinct day count and absence of duplicates. For example, January 2–3 alone cannot be reconciled with January 1–3 product totals, even though the two observed days are consecutive.
 
 ## Common views
 

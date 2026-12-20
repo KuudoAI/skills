@@ -26,6 +26,8 @@ def amount(value: float, currency: str | None = "USD") -> dict[str, object]:
 def report(
     *,
     granularity: str = "DAY",
+    start: str = "2026-01-01",
+    end: str = "2026-01-31",
     daily_rows: list[dict[str, object]] | None = None,
     asin_rows: list[dict[str, object]] | None = None,
     marketplace_ids: list[str] | None = None,
@@ -34,8 +36,8 @@ def report(
         "reportSpecification": {
             "reportType": "GET_SALES_AND_TRAFFIC_REPORT",
             "reportOptions": {"dateGranularity": granularity, "asinGranularity": "CHILD"},
-            "dataStartTime": "2026-01-01",
-            "dataEndTime": "2026-01-31",
+            "dataStartTime": start,
+            "dataEndTime": end,
             "marketplaceIds": marketplace_ids or ["ATVPDKIKX0DER"],
         },
         "salesAndTrafficByDate": daily_rows or [],
@@ -307,6 +309,7 @@ class ComputeMetricsTests(unittest.TestCase):
 
     def test_delta_uses_all_products_and_preserves_date_totals(self):
         payload = report(
+            end="2026-01-01",
             daily_rows=[daily_row("2026-01-01", 1000, units=40)],
             asin_rows=[asin_row("A", 1000, units=40), asin_row("B", 25, units=1)],
         )
@@ -388,15 +391,51 @@ class ComputeMetricsTests(unittest.TestCase):
         self.assertIsNone(metrics["validation"]["asin_minus_date"])
 
     def test_partial_dates_do_not_produce_a_reconciliation(self):
-        metrics = MODULE.compute_metrics(
-            report(
-                daily_rows=[daily_row("2026-01-01", 10), daily_row("2026-01-03", 20)],
-                asin_rows=[asin_row("A", 45)],
-            )
+        for days, missing in [
+            ([2, 3], 1),  # No first day
+            ([1, 2], 1),  # No last day
+            ([1, 3], 1),  # Internal gap
+            ([2], 2),
+            ([2, 3, 4], 1),  # Right count, wrong dates
+            ([1, 2, 3, 4], 0),  # Extra day outside the product window
+        ]:
+            with self.subTest(days=days):
+                payload = report(
+                    end="2026-01-03",
+                    daily_rows=[daily_row(f"2026-01-{day:02}", 10) for day in days],
+                    asin_rows=[asin_row("A", 30, units=3)],
+                )
+                validation = MODULE.compute_metrics(payload)["validation"]
+                self.assertFalse(validation["data_complete"])
+                self.assertEqual(validation["missing_calendar_days"], missing)
+                self.assertIsNone(validation["asin_minus_date"])
+
+    def test_complete_period_uses_inclusive_reporting_dates(self):
+        payload = report(
+            start="2026-01-01T00:00:00-08:00",
+            end="2026-01-03T23:59:59-08:00",
+            daily_rows=[daily_row(f"2026-01-{day:02}", 10) for day in (3, 1, 2)],
+            asin_rows=[asin_row("A", 30, units=3)],
         )
-        self.assertFalse(metrics["validation"]["data_complete"])
-        self.assertEqual(metrics["validation"]["missing_calendar_days"], 1)
-        self.assertIsNone(metrics["validation"]["asin_minus_date"])
+        validation = MODULE.compute_metrics(payload)["validation"]
+        self.assertTrue(validation["data_complete"])
+        self.assertEqual(validation["missing_calendar_days"], 0)
+        self.assertEqual(
+            validation["asin_minus_date"], {"ordered_product_sales": 0, "units_ordered": 0}
+        )
+
+    def test_unknown_or_reversed_window_cannot_confirm_daily_coverage(self):
+        for end in (None, "invalid", "2025-12-31"):
+            with self.subTest(end=end):
+                payload = report(
+                    daily_rows=[daily_row("2026-01-01", 10)],
+                    asin_rows=[asin_row("A", 10)],
+                )
+                payload["reportSpecification"]["dataEndTime"] = end
+                validation = MODULE.compute_metrics(payload)["validation"]
+                self.assertFalse(validation["data_complete"])
+                self.assertIsNone(validation["missing_calendar_days"])
+                self.assertIsNone(validation["asin_minus_date"])
 
     def test_plain_and_gzip_stdin_match(self):
         payload = report(daily_rows=[daily_row("2026-01-01", 123)])

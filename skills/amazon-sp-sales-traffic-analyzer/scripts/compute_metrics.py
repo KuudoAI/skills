@@ -8,7 +8,7 @@ import gzip
 import json
 import sys
 from collections import defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -67,11 +67,12 @@ def _currency_status(report: dict[str, Any]) -> tuple[str | None, list[str], int
     return (observed[0] if valid else None, observed, missing)
 
 
-def _date(value: str | None) -> datetime | None:
+def _date(value: str | None) -> date | None:
     if not isinstance(value, str) or not value:
         return None
     try:
-        return datetime.strptime(value[:10], "%Y-%m-%d")
+        # Preserve the reporting calendar day even when the timestamp has an offset.
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
     except ValueError:
         return None
 
@@ -277,8 +278,15 @@ def compute_metrics(
     dates = [_date(row["date"]) for row in daily]
     unique_dates = None not in dates and len(set(dates)) == len(dates)
     missing_days = None
-    if date_granularity == "DAY" and dates and unique_dates:
-        missing_days = (max(dates) - min(dates)).days + 1 - len(dates)
+    # Product-only inputs and coarser periods have no daily series to check.
+    window_complete = date_granularity != "DAY" or not dates
+    if not window_complete and unique_dates:
+        start = _date(spec.get("dataStartTime"))
+        end = _date(spec.get("dataEndTime"))
+        if start is not None and end is not None and start <= end:
+            in_window = sum(start <= day <= end for day in dates)
+            missing_days = (end - start).days + 1 - in_window
+            window_complete = missing_days == 0 and in_window == len(dates)
     valid_scope = shape_valid and marketplace_valid and report_type_valid and unique_dates
     totals_source = (daily or asins) if valid_scope else []
     total_revenue = _sum(totals_source, "ordered_product_sales")
@@ -306,7 +314,7 @@ def compute_metrics(
         and total_revenue is not None
     )
     delta = None
-    if daily and asins and valid_scope and not missing_days:
+    if daily and asins and valid_scope and window_complete:
         product_sales = _sum(asins, "ordered_product_sales")
         product_units = _sum(asins, "units_ordered")
         delta = {
@@ -444,7 +452,7 @@ def compute_metrics(
             else [],
         },
         "validation": {
-            "data_complete": valid_scope and bool(daily or asins) and not missing_days,
+            "data_complete": valid_scope and bool(daily or asins) and window_complete,
             "missing_calendar_days": missing_days,
             "unique_valid_dates": unique_dates,
             "data_available": bool(daily or asins),
