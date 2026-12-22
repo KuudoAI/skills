@@ -435,6 +435,38 @@
       "governanceLicense": "PolyForm-Shield-1.0.0"
     },
     {
+      "name": "amazon-sp-competitor-research",
+      "description": "Research competing Amazon products and markets. Use to find who competes with a product, compare the seller's ASIN with rivals, see who sells or wins the Buy Box on an ASIN, map the brands and prices behind a keyword or niche, read competitor review complaints and category return reasons, or check the fees and eligibility to sell a product. Use it even when the request only gives an ASIN, UPC or EAN, or a niche idea. Excludes own-account sales and traffic, SQP, advertising reports, repricing and listing edits.",
+      "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
+      "compatibility": "Live research requires authorized Amazon Selling Partner API access to the relevant operations. Supplied observations also work. No local runtime or writable storage is required.",
+      "metadata": {
+        "display-name": "Amazon SP Competitor Research",
+        "version": "0.1.0"
+      },
+      "providers": [
+        "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/amazon-sources.md",
+        "references/analysis-methods.md",
+        "references/customer-feedback.md",
+        "references/fees-and-eligibility.md",
+        "references/market-landscape.md",
+        "references/product-research.md",
+        "references/report-template.md",
+        "scripts/plan_run.py"
+      ],
+      "status": "reference",
+      "origin": "first-party",
+      "maintainers": [
+        "KuudoAI"
+      ],
+      "registries": {},
+      "governanceLicense": "PolyForm-Shield-1.0.0"
+    },
+    {
       "name": "amazon-sp-fba-inbound",
       "description": "Create, run, and manage Amazon FBA inbound shipments with the SP-API Fulfillment Inbound v2024-03-20 workflow: build an inbound plan, pack, pick placement and carrier, confirm delivery windows, get labels, add tracking, check status, edit, or cancel. Pauses at every fee-charging or irreversible step for the seller's explicit choice and confirms each async operation before moving on. Use whenever a seller wants to send or ship inventory to Amazon or FBA, create or check an inbound plan or shipment, compare placement fees or partnered-carrier quotes, get FNSKU, box, or pallet labels or a bill of lading, set prep or label owners, enter tracking or PRO numbers, book an FC drop-off appointment, or cancel a shipment, even if they only say \"send stock to Amazon\". Do not use for replenishment forecasting or stockout risk, FBA inventory health, outbound or multi-channel orders, AWD, Vendor (1P) shipments, listings, or advertising.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",

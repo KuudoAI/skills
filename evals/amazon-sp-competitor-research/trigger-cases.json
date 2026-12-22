@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Compare the sellers and Buy Box prices on these competing ASINs in Germany.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can I resell this rival product on Amazon UK? Check restrictions and likely FBA fees.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find the ASINs that keep appearing for silicone baking mat and reusable oven liner.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which competitors sell this UPC and what do customers dislike about them?",
+    "should_trigger": true
+  },
+  {
+    "query": "I am considering entering the Japanese water bottle niche. What does the Amazon catalog show for 水筒?",
+    "should_trigger": true
+  },
+  {
+    "query": "How do customer complaints for this competing product compare with its category?",
+    "should_trigger": true
+  },
+  {
+    "query": "Who has the Buy Box on B0CC8SZRT3? I don't sell it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Update my prices to win the Buy Box on my own SKUs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Analyze last month’s sessions and Buy Box percentage from my Sales and Traffic report.",
+    "should_trigger": false
+  },
+  {
+    "query": "Show me the search terms driving clicks in my Sponsored Products campaigns.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use my SQP data to find phrases with poor purchase share.",
+    "should_trigger": false
+  },
+  {
+    "query": "Rewrite my listing title and bullets.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which of our own ASINs had the highest refund rate?",
+    "should_trigger": false
+  },
+  {
+    "query": "What is my break-even price after fees and storage?",
+    "should_trigger": false
+  },
+  {
+    "query": "Who are my main competitors for B0F1SLYH15?",
+    "should_trigger": true
+  },
+  {
+    "query": "How does my cutting board stack up against the other listings on price and reviews?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is the bamboo cutting board niche on Amazon US too crowded to enter?",
+    "should_trigger": true
+  },
+  {
+    "query": "How did my unit sales compare with last quarter?",
+    "should_trigger": false
+  },
+  {
+    "query": "Which competitor ASINs are my Sponsored Products ads showing on?",
+    "should_trigger": false
+  },
+  {
+    "query": "My listing was suppressed. What do I need to fix?",
+    "should_trigger": false
+  }
+]

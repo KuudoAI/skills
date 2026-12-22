@@ -1,0 +1,25 @@
+{
+  "name": "amazon-sp-competitor-research",
+  "providers": [
+    "sp"
+  ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/amazon-sources.md",
+    "references/analysis-methods.md",
+    "references/customer-feedback.md",
+    "references/fees-and-eligibility.md",
+    "references/market-landscape.md",
+    "references/product-research.md",
+    "references/report-template.md",
+    "scripts/plan_run.py"
+  ],
+  "classification": "reference",
+  "origin": "first-party",
+  "maintainers": [
+    "KuudoAI"
+  ],
+  "license": "PolyForm-Shield-1.0.0",
+  "registries": {}
+}
