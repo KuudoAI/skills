@@ -628,7 +628,7 @@
       "compatibility": "Live work needs authorized Selling Partner API access to the Reports API, such as Kuudo's hosted Selling Partner server. Downloading a report document needs a client that can fetch an HTTPS URL. Planning works offline. Python 3.10+ is optional and only runs the bundled examples.",
       "metadata": {
         "display-name": "Amazon SP Reports API",
-        "version": "0.1.0"
+        "version": "0.1.1"
       },
       "providers": [
         "sp"
