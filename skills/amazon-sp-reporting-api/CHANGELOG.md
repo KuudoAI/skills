@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2026-12-23
+
+### Fixed
+
+- The request builder checks a report's maximum window when no end date is given, because Amazon treats a missing end date as now.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

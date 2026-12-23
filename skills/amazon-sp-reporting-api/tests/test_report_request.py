@@ -70,6 +70,15 @@ class ReportRequestTests(unittest.TestCase):
         )
         self.assertIn("one request per store", str(result).lower())
 
+    def test_open_ended_window_is_checked_up_to_now(self):
+        orders = "GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL"
+        result = build(orders, "--start", "2026-01-01", "--today", "2026-12-20", expect=2)
+        self.assertIn("Window exceeds 30 days", result["errors"])
+        self.assertEqual(result["bodies"], [])
+        self.assertEqual(
+            build(orders, "--start", "2026-12-01", "--today", "2026-12-20")["errors"], []
+        )
+
     def test_period_boundaries(self):
         week = run("period", "WEEK", "--last-complete", "--today", "2026-12-19")
         self.assertEqual([week["start"], week["end"]], ["2026-12-06", "2026-12-12"])

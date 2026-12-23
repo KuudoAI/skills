@@ -244,7 +244,8 @@ def build(rt: str, entry: dict, args) -> dict:
             if mp and n > mp:
                 errors.append(f"At most {mp} {period} periods per request; asked for {n}")
     limit = span_limit(d)
-    if start and end and limit and end >= offset(start, limit):
+    # Amazon treats an omitted dataEndTime as now, so check the window it will really use.
+    if start and limit and (end or today) >= offset(start, limit):
         errors.append(f"Window exceeds {limit}")
     lb = d.get("lookback")
     if isinstance(lb, dict):
