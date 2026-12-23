@@ -31,6 +31,7 @@
         "amazon-sp-listing-optimizer",
         "amazon-sp-messaging-api",
         "amazon-sp-refund-return-monitor",
+        "amazon-sp-reporting-api",
         "amazon-sp-repricing",
         "amazon-sp-sales-traffic-analyzer",
         "amazon-sp-sqp-asin-ngram",

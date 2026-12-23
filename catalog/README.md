@@ -63,6 +63,7 @@ All paths below are relative to the skill's `scripts/` directory. Helpers run on
 | Profitability | `margin.py` and `pnl.py` require Python 3 | Explain inputs and request computed results. |
 | Competitor research | Optional `plan_run.py` uses Python 3 and prints call estimates | Use the [batch calculations](../skills/amazon-sp-competitor-research/references/analysis-methods.md) in the available environment. |
 | Listing optimizer | `validate_image.py` needs Pillow. Optional `stage_artifact.py` needs approved storage, credentials and the matching SDK below. | Request a validated asset and an approved URL. Preserve preview and approval steps. |
+| Selling Partner reports | Optional `report_request.py` and `fetch_report_document.py` use Python 3.10+. Downloads need HTTPS and encrypted storage. | Use the [request rules](../skills/amazon-sp-reporting-api/references/request-planning.md) and native client downloads or process in memory. |
 | Sales and traffic | Optional `compute_metrics.py` example uses Python 3.10+ | Compute in memory or use verified aggregates and answer inline. |
 | Stockout prevention | `planning_report.py` needs Python and report access | Label estimates and explain partial coverage. |
 
