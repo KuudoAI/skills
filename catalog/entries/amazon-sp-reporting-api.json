@@ -1,0 +1,23 @@
+{
+  "name": "amazon-sp-reporting-api",
+  "providers": [
+    "sp"
+  ],
+  "files": [
+    "LICENSE.txt",
+    "SKILL.md",
+    "references/api-operations.md",
+    "references/catalog.md",
+    "references/report_types.json",
+    "references/request-planning.md",
+    "scripts/fetch_report_document.py",
+    "scripts/report_request.py"
+  ],
+  "classification": "reference",
+  "origin": "first-party",
+  "maintainers": [
+    "KuudoAI"
+  ],
+  "license": "PolyForm-Shield-1.0.0",
+  "registries": {}
+}

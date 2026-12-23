@@ -622,6 +622,36 @@
       "governanceLicense": "PolyForm-Shield-1.0.0"
     },
     {
+      "name": "amazon-sp-reporting-api",
+      "description": "Find, request, download or schedule Amazon Selling Partner API reports for sellers and vendors through the Reports API. Use whenever someone wants an Amazon report or its raw file, even without saying \"report\", such as listings or suppressed listings, all orders, FBA inventory, ledger, reimbursements, returns, storage fees, fee preview, restock, settlements, VAT, GST or sales tax, Brand Analytics, Sales and Traffic, vendor sales, traffic, inventory or forecasts, promotions, coupons, account health, browse tree or EPR. Also use for createReport request bodies (SQP included), choosing a reportType, options and date windows, report IDs, CANCELLED or FATAL jobs, expired document links and report schedules. Not for analysing report data (amazon-sp-sales-traffic-analyzer, amazon-sp-sqp-asin-ngram, amazon-sp-refund-return-monitor), Amazon Ads reports (amazon-ads-reporting) or competitor ASINs (amazon-sp-competitor-research).",
+      "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",
+      "compatibility": "Live work needs authorized Selling Partner API access to the Reports API, such as Kuudo's hosted Selling Partner server. Downloading a report document needs a client that can fetch an HTTPS URL. Planning works offline. Python 3.10+ is optional and only runs the bundled examples.",
+      "metadata": {
+        "display-name": "Amazon SP Reports API",
+        "version": "0.1.0"
+      },
+      "providers": [
+        "sp"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "references/api-operations.md",
+        "references/catalog.md",
+        "references/report_types.json",
+        "references/request-planning.md",
+        "scripts/fetch_report_document.py",
+        "scripts/report_request.py"
+      ],
+      "status": "reference",
+      "origin": "first-party",
+      "maintainers": [
+        "KuudoAI"
+      ],
+      "registries": {},
+      "governanceLicense": "PolyForm-Shield-1.0.0"
+    },
+    {
       "name": "amazon-sp-repricing",
       "description": "Design and run an Amazon repricing strategy from live SP-API data: compute per-SKU floors from real fee estimates, diagnose why the Featured Offer (Buy Box) is lost or ineligible, segment the catalog, write rules and guardrails, and produce a reviewable price change-set. IF the user is losing the Buy Box, asks what price to set, wants repricing rules, is in a price war or being undercut, needs a floor or break-even price, asks about Automate Pricing or a third-party repricer, got a PRICING_HEALTH alert or a \"not eligible to be the Featured Offer\" notice, or mentions ANY_OFFER_CHANGED, featured offer expected price, getCompetitiveSummary, getCompetitivePricing, competitive external price, average selling price, MSRP, or Buy Box percentage — THEN invoke this skill. It validates proposed prices before any write and never applies prices unattended. DO NOT invoke for ad bids or budgets (that is amazon-ads-budget-pacing), listing copy or images, inventory forecasting, or returns analysis.",
       "license": "PolyForm-Shield-1.0.0 (see LICENSE.txt)",

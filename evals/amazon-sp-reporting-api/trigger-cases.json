@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Get my latest settlement report and save it as a file.",
+    "should_trigger": true
+  },
+  {
+    "query": "What reportType should I request for a daily inventory ledger?",
+    "should_trigger": true
+  },
+  {
+    "query": "Fetch a Sales and Traffic export for last week, child ASIN level.",
+    "should_trigger": true
+  },
+  {
+    "query": "How do I get a vendor forecast from the Amazon Reports API?",
+    "should_trigger": true
+  },
+  {
+    "query": "My report document URL expired. Download it again.",
+    "should_trigger": true
+  },
+  {
+    "query": "Schedule my Amazon suppressed listings report every day.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find why my SP-API report is FATAL.",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a weekly SQP createReport body for these ASINs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Analyze conversion in this Sales and Traffic file.",
+    "should_trigger": false
+  },
+  {
+    "query": "What is driving customer returns in this export?",
+    "should_trigger": false
+  },
+  {
+    "query": "Research sellers competing on this ASIN.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which phrases in my SQP file suggest a listing edit?",
+    "should_trigger": false
+  },
+  {
+    "query": "Download the Sponsored Products advertising search term report.",
+    "should_trigger": false
+  },
+  {
+    "query": "Pull last week's SQP data and tell me which search queries I should target.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which ASINs lost sessions last month in my Business Reports?",
+    "should_trigger": false
+  },
+  {
+    "query": "Get me last week's raw SQP JSON file for these three ASINs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Download my FBA reimbursements for October.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which settlement in my Amazon account is the US one? I only see report IDs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Give me a file of every listing in my Seller Central account.",
+    "should_trigger": true
+  },
+  {
+    "query": "What's the status of Amazon order 112-3456789-0123456?",
+    "should_trigger": false
+  }
+]
